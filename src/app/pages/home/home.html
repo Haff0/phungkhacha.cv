@@ -1,0 +1,129 @@
+@let tx = t();
+<app-shell [t]="tx" [altPath]="altPath()">
+  <section class="hero container">
+    <p class="eyebrow">{{ tx.person.role }}</p>
+    <h1>{{ tx.person.name }}</h1>
+    <p class="tagline">{{ tx.person.tagline }}</p>
+    <div class="cta no-print">
+      <a class="btn btn-primary" [routerLink]="home()" fragment="projects">{{ tx.ui.viewProjects }}</a>
+      @if (github(); as gh) {
+        <a class="btn" [href]="gh.href" rel="me noopener">GitHub ↗</a>
+      }
+      <button class="btn" type="button" (click)="print()">{{ tx.ui.printCv }}</button>
+    </div>
+    <ul class="chips focus" [attr.aria-label]="tx.nav.about">
+      @for (f of tx.person.focus; track f) {
+        <li class="chip">{{ f }}</li>
+      }
+    </ul>
+  </section>
+
+  <section id="about" class="section">
+    <div class="container two-col">
+      <div class="section-head">
+        <span class="section-index">01</span>
+        <h2 class="section-title">{{ tx.nav.about }}</h2>
+      </div>
+      <div class="prose">
+        @for (p of tx.person.intro; track $index) {
+          <p>{{ p }}</p>
+        }
+      </div>
+    </div>
+    <div class="container stats-wrap">
+      <app-stat-grid [stats]="tx.stats" />
+    </div>
+  </section>
+
+  <section id="projects" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-index">02</span>
+        <h2 class="section-title">{{ tx.nav.projects }}</h2>
+      </div>
+      <ul class="cards">
+        @for (p of tx.projects; track p.slug) {
+          <li class="card">
+            <p class="eyebrow">{{ p.subtitle }}</p>
+            <h3>
+              <a class="card-link" [routerLink]="projectPath(tx.lang, p.slug)">{{ p.title }}</a>
+            </h3>
+            <p class="muted">{{ p.summary }}</p>
+            <ul class="chips">
+              @for (tag of p.tags; track tag) {
+                <li class="chip">{{ tag }}</li>
+              }
+            </ul>
+            <span class="more no-print" aria-hidden="true">{{ tx.ui.readCaseStudy }} →</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-index">03</span>
+        <h2 class="section-title">{{ tx.nav.skills }}</h2>
+      </div>
+      <dl class="skills">
+        @for (g of tx.skills; track g.group) {
+          <div class="skill-row">
+            <dt>{{ g.group }}</dt>
+            <dd>
+              <ul class="chips">
+                @for (i of g.items; track i) {
+                  <li class="chip">{{ i }}</li>
+                }
+              </ul>
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-index">04</span>
+        <h2 class="section-title">{{ tx.nav.experience }}</h2>
+      </div>
+      <ol class="timeline">
+        @for (e of tx.experience; track e.title + e.org) {
+          <li>
+            <p class="period">{{ e.period }}</p>
+            <div>
+              <h3>{{ e.title }}</h3>
+              <p class="muted org">{{ e.org }}</p>
+              <ul class="points">
+                @for (pt of e.points; track $index) {
+                  <li>{{ pt }}</li>
+                }
+              </ul>
+            </div>
+          </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-index">05</span>
+        <h2 class="section-title">{{ tx.contact.heading }}</h2>
+      </div>
+      <p class="lead">{{ tx.contact.text }}</p>
+      <ul class="links">
+        @for (l of tx.contact.links; track l.href) {
+          <li>
+            <a class="btn" [href]="l.href" rel="me noopener">{{ l.label }} ↗</a>
+            <span class="print-only">{{ l.href }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+</app-shell>

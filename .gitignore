@@ -1,0 +1,14 @@
+# Internal work logs: contain client/company details, never publish
+TONG-KET-DU-AN.txt
+tong-ket-cong-viec-*.txt
+
+# Build
+node_modules/
+dist/
+.angular/
+out-tsc/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

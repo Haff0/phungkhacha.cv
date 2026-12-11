@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://phungkhacha.cv/sitemap.xml

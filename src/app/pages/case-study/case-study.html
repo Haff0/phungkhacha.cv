@@ -1,0 +1,90 @@
+@let tx = t();
+@if (project(); as p) {
+  <app-shell [t]="tx" [altPath]="altPath()">
+    <article>
+      <header class="intro container">
+        <a class="back no-print" [routerLink]="home()" fragment="projects">← {{ tx.ui.backToProjects }}</a>
+        <p class="eyebrow">{{ p.subtitle }}</p>
+        <h1>{{ p.title }}</h1>
+        <p class="summary">{{ p.summary }}</p>
+        <dl class="meta">
+          <div>
+            <dt>{{ tx.ui.role }}</dt>
+            <dd>{{ p.role }}</dd>
+          </div>
+        </dl>
+      </header>
+
+      <section class="section" aria-labelledby="results">
+        <div class="container">
+          <h2 id="results" class="label">{{ tx.ui.results }}</h2>
+          <app-stat-grid [stats]="p.results" />
+          @if (p.progress; as progress) {
+            <div class="progress-wrap">
+              <h3 class="label">{{ tx.ui.progress }}</h3>
+              <app-plan-progress [t]="tx" [progress]="progress" />
+            </div>
+          }
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container cols">
+          <div>
+            <h2 class="label">{{ tx.ui.context }}</h2>
+            <p>{{ p.context }}</p>
+          </div>
+          <div>
+            <h2 class="label">{{ tx.ui.problem }}</h2>
+            <p class="problem">{{ p.problem }}</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="flow">
+        <div class="container">
+          <h2 id="flow" class="label">{{ tx.ui.flow }}</h2>
+          <app-flow-diagram [steps]="p.flow" [label]="tx.ui.flow" />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container cols">
+          <div>
+            <h2 class="label">{{ tx.ui.approach }}</h2>
+            <ul class="list">
+              @for (a of p.approach; track $index) {
+                <li>{{ a }}</li>
+              }
+            </ul>
+          </div>
+          <div>
+            <h2 class="label">{{ tx.ui.highlights }}</h2>
+            <ul class="list">
+              @for (h of p.highlights; track $index) {
+                <li>{{ h }}</li>
+              }
+            </ul>
+            <h2 class="label stack-label">{{ tx.ui.stack }}</h2>
+            <ul class="chips">
+              @for (s of p.stack; track s) {
+                <li class="chip">{{ s }}</li>
+              }
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <nav class="section no-print" [attr.aria-label]="tx.ui.nextProject">
+        <div class="container">
+          <a class="next" [routerLink]="projectPath(tx.lang, next().slug)">
+            <span class="eyebrow">{{ tx.ui.nextProject }}</span>
+            <span class="next-title">{{ next().title }} →</span>
+          </a>
+        </div>
+      </nav>
+    </article>
+  </app-shell>
+} @else {
+  <app-not-found-page />
+}
