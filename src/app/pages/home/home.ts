@@ -4,11 +4,10 @@ import type { Lang } from '../../i18n/types';
 import { absoluteUrl, dicts, homePath, otherLang, projectPath } from '../../i18n';
 import { SeoService } from '../../core/seo.service';
 import { Shell } from '../../layout/shell';
-import { StatGrid } from '../../shared/stat-grid';
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, Shell, StatGrid],
+  imports: [RouterLink, Shell],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
@@ -37,9 +36,11 @@ export class HomePage {
           '@type': 'Person',
           name: t.person.name,
           jobTitle: t.person.role,
+          address: t.person.location,
           url: absoluteUrl(this.home()),
           sameAs: t.contact.links.map((l) => l.href),
           knowsAbout: t.skills.flatMap((g) => g.items).slice(0, 20),
+          knowsLanguage: t.languages.map((l) => l.name),
         },
       });
     });

@@ -1,7 +1,7 @@
 import type { Dict } from './types';
 
 // Content rule: no client names, ticket keys, PR numbers or internal repo names.
-// TODO(owner): confirm name spelling, role, experience period, and add email / LinkedIn.
+// TODO(owner): fill every "TODO" below (dates, English level, education, contact details).
 export const en: Dict = {
   lang: 'en',
   meta: {
@@ -10,10 +10,12 @@ export const en: Dict = {
       'Backend .NET engineer building payment, membership and ticketing services, and the tooling that lets AI coding agents work on them safely.',
   },
   nav: {
-    about: 'About',
+    summary: 'Summary',
+    experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',
-    experience: 'Experience',
+    education: 'Education',
+    languages: 'Languages',
     contact: 'Contact',
   },
   ui: {
@@ -41,35 +43,35 @@ export const en: Dict = {
     notFoundTitle: 'Page not found',
     notFoundText: 'The page you are looking for does not exist or has moved.',
     goHome: 'Back to home',
-    builtWith: 'Built with Astro · hosted on GitHub Pages',
+    builtWith: 'Built with Angular · hosted on GitHub Pages',
+    downloadPdf: 'Print / save PDF',
+    github: 'GitHub',
+    present: 'Present',
   },
   person: {
     name: 'Phung Khac Ha',
     role: 'Backend .NET Engineer · AI Agent Orchestration',
-    tagline:
-      'I build reliable .NET backends for payments, memberships and ticketing — and the tooling that lets AI coding agents work on them safely.',
-    intro: [
-      'I work on production .NET services for membership, ticketing and retail platforms used by UK heritage and rail operators: recurring Stripe payments, background jobs, database migrations, releases and hotfixes.',
-      'Alongside that I design systems that put AI coding agents to work under real engineering controls — routing each task to the right model, sandboxing execution, scanning output for secrets, requiring human approval and tracking cost.',
-      'I care about evidence: tests before claims, small reviewable pull requests and written runbooks.',
+    location: 'Vietnam', // TODO(owner): city, if you want it shown
+    summary: [
+      'Backend .NET engineer who runs payment, membership and ticketing services in production: recurring Stripe billing, background jobs, database migrations and releases.',
+      'Builds AI agent orchestration systems under real engineering controls: model routing, sandboxed execution, secret scanning, human approval and cost tracking.',
     ],
-    focus: ['Payments & subscriptions', 'Background jobs', 'Multi-agent AI systems', 'Guardrails & observability'],
   },
-  stats: [
-    { value: '2,200+', label: 'automated .NET tests in my AI orchestration platform' },
-    { value: '42 / 78', label: 'planned platform features built, 17 verified end-to-end' },
-    { value: '6', label: 'AI coding tools sharing one rule and guard kit' },
-    { value: '40+', label: 'production tickets across 4 backend services' },
-  ],
   projects: [
     {
       slug: 'ai-orchestration',
       title: 'AI-Tool-Management',
       subtitle: 'A platform for orchestrating AI coding CLIs',
+      year: '2026',
       summary:
         'A .NET platform that takes work requests from GitHub Issues, Jira or chat, picks a model by complexity, runs AI CLIs in a sandbox and returns a pull request — with budgets, audit and human approval built in.',
       role: 'Creator · architect and lead developer',
       tags: ['.NET', 'PostgreSQL', 'RabbitMQ', 'Docker', 'Angular'],
+      cvBullets: [
+        'Routes AI coding requests by complexity, runs each CLI in an isolated sandbox and returns a pull request behind human approval.',
+        'RabbitMQ with the Outbox pattern, PostgreSQL row-level security for multi-tenant projects, OpenTelemetry traces and USD cost reports.',
+        'Evaluation suite of 21 golden tasks with an LLM judge, gated in CI. 2,200+ .NET tests, zero build warnings.',
+      ],
       context:
         'AI coding CLIs such as Claude Code and Codex are powerful on a laptop but hard to run as a team service: there is no shared queue, no cost limit, no audit trail and no guarantee that the output is safe to merge.',
       problem: 'Turn ad-hoc agent runs into a dependable service that a team can submit work to, trust and afford.',
@@ -125,10 +127,16 @@ export const en: Dict = {
       slug: 'ai-workspace-kit',
       title: 'AI Workspace Kit',
       subtitle: 'One engineering playbook for every AI coding tool',
+      year: '2026',
       summary:
         'A portable kit of rules, hooks, skills and agents that lets Claude, Codex, Copilot, Cursor, Gemini and OpenCode work on the same repositories under the same conventions and safety guards.',
       role: 'Author',
       tags: ['PowerShell', '.NET', 'Python', 'Multi-agent'],
+      cvBullets: [
+        'One set of rules, hooks, skills and agents for Claude, Codex, Copilot, Cursor, Gemini and OpenCode.',
+        '15 policy hooks enforce a git gateway, read-only database access and per-task token and time budgets.',
+        'Six-step task workflow with a log per task and an isolated git worktree; runs dashboard with live logs.',
+      ],
       context:
         'Every AI tool has its own configuration format. Rules drift between tools, agents run risky git or database commands, and nobody knows what a task actually cost.',
       problem: 'Give every agent one source of truth, and enforce it mechanically instead of hoping the prompt is followed.',
@@ -164,12 +172,18 @@ export const en: Dict = {
     },
     {
       slug: 'enterprise-backend',
+      year: 'TODO', // TODO(owner): years on the project entry
       title: 'Membership, ticketing & retail backends',
       subtitle: 'Production .NET services for UK heritage and rail operators',
       summary:
         'Features, bug fixes, investigations and release support across four .NET services that handle memberships, payments, bookings and on-board retail stock.',
       role: 'Backend engineer',
       tags: ['.NET', 'Stripe', 'Hangfire', 'EF Core', 'CI/CD'],
+      cvBullets: [
+        'Recurring Stripe payments and auto-renewal, with retries and webhooks; fixed renewal paths that could charge a card and then fail to save it.',
+        'Membership plan changes with a nightly job that applies due changes before payments run.',
+        'Shared main-database split across services and a .NET 10 upgrade; 40+ tickets delivered or investigated.',
+      ],
       context:
         'Multi-client platforms: a membership API with recurring Stripe payments and Gift Aid, a ticketing and booking system, a stock and retail back office for train operators, and a partner API.',
       problem: 'Ship changes safely into live systems that take real money, for several clients on different release branches.',
@@ -210,13 +224,15 @@ export const en: Dict = {
   ],
   experience: [
     {
-      period: 'TODO – present',
+      period: 'TODO – present', // TODO(owner): start month/year
       title: 'Backend Engineer',
       org: 'Software company · platforms for UK heritage and rail operators',
       points: [
-        'Membership, ticketing, stock and partner services in .NET across several client deployments.',
-        'Stripe payments and auto-renewal, Gift Aid compliance, membership plan changes, scheduled jobs.',
-        'Shared main-database migration, a .NET 10 upgrade, hotfix and cherry-pick releases, deploy pipeline work.',
+        'Build and maintain .NET REST APIs for membership, ticketing and stock across four backend services used by several clients.',
+        'Delivered Stripe recurring payments and auto-renewal, including retries, webhooks and fixes that stop charges when a save fails.',
+        'Designed membership plan changes, with a nightly job that applies due changes before payments run.',
+        'Led the shared main-database split across services and upgraded one service to .NET 10.',
+        'Ran release support: per-client cherry-picks and hotfixes, pre-live investigations and deploy pipeline improvements.',
       ],
     },
     {
@@ -224,13 +240,18 @@ export const en: Dict = {
       title: 'Creator',
       org: 'AI-Tool-Management & AI Workspace Kit · personal projects',
       points: [
-        'Designed and built a .NET platform that runs AI coding CLIs as a governed team service.',
+        'Designed and built a .NET platform that runs AI coding CLIs as a governed team service, with 2,200+ automated tests.',
         'Wrote a portable kit that keeps six AI coding tools on one set of rules, hooks and skills.',
       ],
     },
   ],
+  education: [], // TODO(owner): add entries; the section is hidden while this is empty
+  languages: [
+    { name: 'Vietnamese', level: 'Native' },
+    { name: 'English', level: 'TODO' }, // TODO(owner): e.g. "Professional working proficiency" or an IELTS/TOEIC score
+  ],
   contact: {
-    heading: 'Get in touch',
+    heading: 'Contact',
     text: 'Open to backend and AI engineering roles and collaborations.',
     links: [{ label: 'GitHub', href: 'https://github.com/Haff0' }],
   },

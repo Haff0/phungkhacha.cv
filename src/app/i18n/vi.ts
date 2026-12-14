@@ -10,10 +10,12 @@ export const vi: Dict = {
       'Kỹ sư backend .NET xây dựng dịch vụ thanh toán, hội viên, bán vé, và bộ công cụ giúp AI coding agent làm việc an toàn trên các hệ thống đó.',
   },
   nav: {
-    about: 'Giới thiệu',
+    summary: 'Tóm tắt',
+    experience: 'Kinh nghiệm',
     projects: 'Dự án',
     skills: 'Kỹ năng',
-    experience: 'Kinh nghiệm',
+    education: 'Học vấn',
+    languages: 'Ngoại ngữ',
     contact: 'Liên hệ',
   },
   ui: {
@@ -41,30 +43,29 @@ export const vi: Dict = {
     notFoundTitle: 'Không tìm thấy trang',
     notFoundText: 'Trang bạn tìm không tồn tại hoặc đã được chuyển.',
     goHome: 'Về trang chủ',
-    builtWith: 'Xây dựng bằng Astro · chạy trên GitHub Pages',
+    builtWith: 'Xây dựng bằng Angular · chạy trên GitHub Pages',
+    downloadPdf: 'In / lưu PDF',
+    github: 'GitHub',
+    present: 'Hiện tại',
   },
   person: {
     name: en.person.name,
     role: 'Kỹ sư Backend .NET · Điều phối AI Agent',
-    tagline:
-      'Tôi xây dựng backend .NET đáng tin cậy cho thanh toán, hội viên và bán vé — cùng bộ công cụ giúp AI coding agent làm việc an toàn trên chúng.',
-    intro: [
-      'Tôi phát triển các dịch vụ .NET đang chạy production cho nền tảng hội viên, bán vé và bán lẻ của các đơn vị di sản và đường sắt tại Anh: thanh toán định kỳ qua Stripe, background job, migration cơ sở dữ liệu, phát hành và hotfix.',
-      'Song song, tôi thiết kế hệ thống để AI coding agent làm việc dưới kiểm soát kỹ thuật thật sự — chọn đúng model cho từng việc, chạy trong sandbox, quét bí mật trong đầu ra, bắt buộc con người phê duyệt và theo dõi chi phí.',
-      'Tôi coi trọng bằng chứng: có test rồi mới kết luận, pull request nhỏ dễ review, và runbook bằng văn bản.',
+    location: 'Việt Nam', // TODO(owner): thành phố, nếu muốn hiển thị
+    summary: [
+      'Kỹ sư backend .NET, vận hành các dịch vụ thanh toán, hội viên và bán vé trên môi trường production: thu tiền định kỳ qua Stripe, background job, migration cơ sở dữ liệu và phát hành.',
+      'Xây dựng hệ thống điều phối AI agent dưới kiểm soát kỹ thuật thật sự: chọn model theo việc, thực thi trong sandbox, quét bí mật, phê duyệt của con người và theo dõi chi phí.',
     ],
-    focus: ['Thanh toán & gói định kỳ', 'Background job', 'Hệ thống multi-agent AI', 'Guardrail & observability'],
   },
-  stats: [
-    { value: '2.200+', label: 'test .NET tự động trong nền tảng điều phối AI' },
-    { value: '42 / 78', label: 'tính năng đã xây dựng, 17 đã kiểm chứng end-to-end' },
-    { value: '6', label: 'công cụ AI coding dùng chung một bộ rule và guard' },
-    { value: '40+', label: 'ticket production trên 4 dịch vụ backend' },
-  ],
   projects: [
     {
       ...en.projects[0]!,
       subtitle: 'Nền tảng điều phối các AI coding CLI',
+      cvBullets: [
+        'Định tuyến yêu cầu coding AI theo độ phức tạp, chạy mỗi CLI trong sandbox riêng và trả về pull request sau bước phê duyệt của con người.',
+        'RabbitMQ với Outbox pattern, row-level security của PostgreSQL cho dự án đa tenant, trace OpenTelemetry và báo cáo chi phí theo USD.',
+        'Bộ đánh giá 21 golden task với LLM judge, chặn trong CI. Hơn 2.200 test .NET, build không cảnh báo.',
+      ],
       summary:
         'Nền tảng .NET nhận yêu cầu từ GitHub Issues, Jira hoặc chat, chọn model theo độ phức tạp, chạy AI CLI trong sandbox và trả về pull request — có sẵn ngân sách, audit và phê duyệt của con người.',
       role: 'Tác giả · kiến trúc sư và lập trình chính',
@@ -106,6 +107,11 @@ export const vi: Dict = {
     {
       ...en.projects[1]!,
       subtitle: 'Một bộ quy trình chung cho mọi công cụ AI coding',
+      cvBullets: [
+        'Một bộ rule, hook, skill và agent dùng chung cho Claude, Codex, Copilot, Cursor, Gemini và OpenCode.',
+        '15 hook chính sách thực thi git qua gateway, database chỉ đọc và ngân sách token, thời gian cho mỗi task.',
+        'Quy trình task sáu bước với log riêng và git worktree cô lập; dashboard theo dõi log trực tiếp.',
+      ],
       summary:
         'Bộ kit gồm rule, hook, skill và agent giúp Claude, Codex, Copilot, Cursor, Gemini và OpenCode cùng làm việc trên một repo theo cùng quy ước và cùng lớp bảo vệ.',
       role: 'Tác giả',
@@ -145,6 +151,11 @@ export const vi: Dict = {
       ...en.projects[2]!,
       title: 'Backend hội viên, bán vé & bán lẻ',
       subtitle: 'Dịch vụ .NET production cho đơn vị di sản và đường sắt tại Anh',
+      cvBullets: [
+        'Thanh toán Stripe định kỳ và tự gia hạn, có retry và webhook; sửa các luồng gia hạn có thể trừ tiền thẻ rồi lỗi khi lưu.',
+        'Đổi gói hội viên với job hằng đêm áp các thay đổi đến hạn trước khi thu tiền.',
+        'Tách main database dùng chung giữa các dịch vụ và nâng cấp .NET 10; hơn 40 ticket đã giao hoặc điều tra.',
+      ],
       summary:
         'Tính năng, sửa lỗi, điều tra và hỗ trợ phát hành trên bốn dịch vụ .NET xử lý hội viên, thanh toán, đặt chỗ và kho hàng bán lẻ trên tàu.',
       role: 'Kỹ sư backend',
@@ -184,13 +195,15 @@ export const vi: Dict = {
   ],
   experience: [
     {
-      period: 'TODO – nay',
+      period: 'TODO – hiện tại', // TODO(owner): tháng/năm bắt đầu
       title: 'Kỹ sư Backend',
       org: 'Công ty phần mềm · nền tảng cho đơn vị di sản và đường sắt tại Anh',
       points: [
-        'Dịch vụ hội viên, bán vé, kho và đối tác bằng .NET cho nhiều khách hàng.',
-        'Thanh toán Stripe và tự gia hạn, tuân thủ Gift Aid, đổi gói hội viên, job định kỳ.',
-        'Migration main database dùng chung, nâng cấp .NET 10, phát hành hotfix và cherry-pick, cải thiện pipeline deploy.',
+        'Xây dựng và duy trì REST API .NET cho hội viên, bán vé và kho trên bốn dịch vụ backend, phục vụ nhiều khách hàng.',
+        'Triển khai thanh toán Stripe định kỳ và tự gia hạn, gồm retry, webhook và sửa lỗi ngăn việc trừ tiền khi lưu thất bại.',
+        'Thiết kế thay đổi gói hội viên, với job hằng đêm áp các thay đổi đến hạn trước khi thu tiền.',
+        'Dẫn dắt việc tách main database dùng chung giữa các dịch vụ và nâng cấp một dịch vụ lên .NET 10.',
+        'Hỗ trợ phát hành: cherry-pick và hotfix theo từng khách hàng, điều tra pre-live và cải thiện pipeline deploy.',
       ],
     },
     {
@@ -198,10 +211,15 @@ export const vi: Dict = {
       title: 'Tác giả',
       org: 'AI-Tool-Management & AI Workspace Kit · dự án cá nhân',
       points: [
-        'Thiết kế và xây dựng nền tảng .NET chạy AI coding CLI như một dịch vụ có kiểm soát cho cả nhóm.',
+        'Thiết kế và xây dựng nền tảng .NET chạy AI coding CLI như một dịch vụ có kiểm soát cho cả nhóm, với hơn 2.200 test tự động.',
         'Viết bộ kit giúp sáu công cụ AI coding dùng chung một bộ rule, hook và skill.',
       ],
     },
+  ],
+  education: [], // TODO(owner): thêm mục; ẩn khi còn trống
+  languages: [
+    { name: 'Tiếng Việt', level: 'Bản ngữ' },
+    { name: 'Tiếng Anh', level: 'TODO' }, // TODO(owner): ví dụ "Làm việc chuyên nghiệp" hoặc điểm IELTS/TOEIC
   ],
   contact: {
     heading: 'Liên hệ',

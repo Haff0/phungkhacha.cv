@@ -1,187 +1,175 @@
-.hero {
-  padding-block: var(--space-8) var(--space-7);
+/* CV page: a single A4-style sheet. The sheet keeps light colours in both themes. */
+.cv-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding-block: var(--space-5) var(--space-3);
 }
-.hero h1 {
-  font-size: var(--fs-2xl);
-  letter-spacing: -0.03em;
-  margin-top: var(--space-3);
+
+.cv-sheet {
+  --paper: #ffffff;
+  --ink: #14161c;
+  --ink-muted: #4b5160;
+  --ink-rule: #cfd3da;
+  --ink-accent: #0f5f58;
+
+  width: 100%;
+  max-width: 210mm;
+  min-height: 297mm;
+  margin: var(--space-4) auto var(--space-8);
+  padding: 14mm 16mm;
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
-.tagline {
-  max-width: 44rem;
-  margin-top: var(--space-5);
-  font-size: var(--fs-lg);
-  color: var(--muted);
+
+.cv-sheet a {
+  color: var(--ink-accent);
 }
-.cta {
+
+.cv-head {
+  padding-bottom: var(--space-4);
+  border-bottom: 2px solid var(--ink);
+}
+
+.cv-head h1 {
+  font-size: 2rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.cv-role {
+  margin-top: var(--space-1);
+  font-size: 1.05rem;
+  color: var(--ink-accent);
+  font-weight: 600;
+}
+
+.cv-contact {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-.focus {
-  margin-top: var(--space-6);
-}
-
-.two-col {
-  display: grid;
-  grid-template-columns: 14rem 1fr;
-  gap: var(--space-6);
-}
-.prose {
-  display: grid;
-  gap: var(--space-4);
-  max-width: 44rem;
-}
-.stats-wrap {
-  margin-top: var(--space-7);
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-  gap: var(--space-5);
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-2);
   padding: 0;
   list-style: none;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
 }
-.card {
-  position: relative;
+
+.cv-section {
+  margin-top: var(--space-5);
+}
+
+.cv-section h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-accent);
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-3);
+  border-bottom: 1px solid var(--ink-rule);
+}
+
+.cv-section > p {
+  color: var(--ink);
+}
+
+.cv-section > p + p {
+  margin-top: var(--space-2);
+}
+
+.cv-entry {
+  break-inside: avoid;
+  margin-bottom: var(--space-4);
+}
+
+.cv-entry:last-child {
+  margin-bottom: 0;
+}
+
+.cv-entry-head {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  transition:
-    border-color 0.15s,
-    transform 0.15s,
-    box-shadow 0.15s;
-}
-.card:hover,
-.card:focus-within {
-  border-color: var(--accent);
-  box-shadow: var(--shadow);
-  transform: translateY(-2px);
-}
-.card h3 {
-  font-size: var(--fs-lg);
-}
-.card-link {
-  color: var(--text);
-  text-decoration: none;
-}
-/* The whole card is clickable through the heading link. */
-.card-link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius);
-}
-.card .muted {
-  font-size: var(--fs-sm);
-  flex: 1;
-}
-.more {
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.skills {
-  display: grid;
-  gap: var(--space-4);
-  margin: 0;
-}
-.skill-row {
-  display: grid;
-  grid-template-columns: 14rem 1fr;
-  gap: var(--space-4);
-  padding-bottom: var(--space-4);
-  border-bottom: 1px dashed var(--border);
-}
-.skill-row:last-child {
-  border-bottom: 0;
-}
-.skill-row dt {
-  font-weight: 600;
-}
-.skill-row dd {
-  margin: 0;
-}
-
-.timeline {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--space-6);
-}
-.timeline > li {
-  display: grid;
-  grid-template-columns: 14rem 1fr;
-  gap: var(--space-4);
-}
-.period {
-  font-family: var(--font-mono);
-  font-size: var(--fs-sm);
-  color: var(--accent);
-  padding-top: 0.15rem;
-}
-.timeline h3 {
-  font-size: var(--fs-lg);
-}
-.org {
-  margin-top: var(--space-1);
-}
-.points {
-  margin-top: var(--space-3);
-  padding-left: 1.1rem;
-  display: grid;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
   gap: var(--space-2);
 }
 
-.lead {
-  font-size: var(--fs-lg);
-  max-width: 40rem;
+.cv-entry h3 {
+  font-size: 1rem;
+  font-weight: 700;
 }
-.links {
-  display: flex;
-  flex-wrap: wrap;
+
+.cv-entry h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cv-entry h3 a:hover {
+  text-decoration: underline;
+}
+
+.cv-date {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.cv-org {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.cv-bullets {
+  margin: var(--space-2) 0 0;
+  padding-left: 1.1rem;
+}
+
+.cv-bullets li {
+  margin-bottom: 0.2rem;
+}
+
+.cv-bullets li::marker {
+  color: var(--ink-accent);
+}
+
+.cv-stack {
+  margin-top: var(--space-1);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.cv-skills {
+  margin: 0;
+}
+
+.cv-skill-row {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
   gap: var(--space-3);
-  padding: 0;
-  margin-top: var(--space-5);
-  list-style: none;
-}
-.print-only {
-  display: none;
+  margin-bottom: var(--space-1);
 }
 
-@media (max-width: 760px) {
-  .two-col,
-  .skill-row,
-  .timeline > li {
+.cv-skill-row dt {
+  font-weight: 600;
+}
+
+.cv-skill-row dd {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .cv-sheet {
+    padding: var(--space-5);
+    min-height: 0;
+  }
+  .cv-skill-row {
     grid-template-columns: 1fr;
-    gap: var(--space-2);
-  }
-  .two-col {
     gap: 0;
-  }
-}
-
-@media print {
-  .hero {
-    padding-block: 0 var(--space-4);
-  }
-  .card {
-    break-inside: avoid;
-  }
-  .card:hover {
-    transform: none;
-  }
-  .print-only {
-    display: inline;
-    margin-left: var(--space-2);
-  }
-  .links .btn {
-    display: none;
   }
 }

@@ -9,9 +9,13 @@ export interface Project {
   slug: string;
   title: string;
   subtitle: string;
+  /** Year shown on the CV entry. */
+  year: string;
   summary: string;
   role: string;
   tags: string[];
+  /** 2–3 short bullets shown on the CV. */
+  cvBullets: string[];
   context: string;
   problem: string;
   approach: string[];
@@ -27,7 +31,16 @@ export interface Project {
 export interface Dict {
   lang: Lang;
   meta: { title: string; description: string };
-  nav: { about: string; projects: string; skills: string; experience: string; contact: string };
+  /** Section titles on the CV. */
+  nav: {
+    summary: string;
+    experience: string;
+    projects: string;
+    skills: string;
+    education: string;
+    languages: string;
+    contact: string;
+  };
   ui: {
     skip: string;
     toggleTheme: string;
@@ -54,17 +67,20 @@ export interface Dict {
     notFoundText: string;
     goHome: string;
     builtWith: string;
+    downloadPdf: string;
+    github: string;
+    present: string;
   };
   person: {
     name: string;
     role: string;
-    tagline: string;
-    intro: string[];
-    focus: string[];
+    location: string;
+    summary: string[];
   };
-  stats: Stat[];
   projects: Project[];
   skills: { group: string; items: string[] }[];
   experience: { period: string; title: string; org: string; points: string[] }[];
+  education: { period: string; title: string; org: string }[];
+  languages: { name: string; level: string }[];
   contact: { heading: string; text: string; links: { label: string; href: string }[] };
 }

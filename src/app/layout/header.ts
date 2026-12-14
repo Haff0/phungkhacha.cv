@@ -13,15 +13,6 @@ import { homePath, otherLang } from '../i18n';
           <span class="mark" aria-hidden="true">{{ initials() }}</span>
           <span class="brand-name">{{ t().person.name }}</span>
         </a>
-        <nav aria-label="Primary">
-          <ul>
-            @for (l of links(); track l.fragment) {
-              <li>
-                <a [routerLink]="home()" [fragment]="l.fragment">{{ l.label }}</a>
-              </li>
-            }
-          </ul>
-        </nav>
         <div class="actions">
           <a
             class="icon-btn"
@@ -81,20 +72,6 @@ import { homePath, otherLang } from '../i18n';
       font-family: var(--font-mono);
       font-size: var(--fs-xs);
     }
-    nav ul {
-      display: flex;
-      gap: var(--space-5);
-      list-style: none;
-      padding: 0;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: var(--fs-sm);
-    }
-    nav a:hover {
-      color: var(--text);
-    }
     .actions {
       display: flex;
       gap: var(--space-2);
@@ -120,11 +97,6 @@ import { homePath, otherLang } from '../i18n';
       border-color: var(--accent);
       color: var(--text);
     }
-    @media (max-width: 860px) {
-      nav {
-        display: none;
-      }
-    }
     @media (max-width: 420px) {
       .brand-name {
         display: none;
@@ -146,16 +118,6 @@ export class Header {
       .map((w) => w[0])
       .join(''),
   );
-  protected readonly links = computed(() => {
-    const n = this.t().nav;
-    return [
-      { fragment: 'about', label: n.about },
-      { fragment: 'projects', label: n.projects },
-      { fragment: 'skills', label: n.skills },
-      { fragment: 'experience', label: n.experience },
-      { fragment: 'contact', label: n.contact },
-    ];
-  });
 
   protected toggleTheme(): void {
     const root = this.doc.documentElement;

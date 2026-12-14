@@ -262,7 +262,12 @@ svg {
   }
 }
 
-/* Print: a clean one-column CV on white paper. */
+/* Print: A4 CV sheet only. */
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
 @media print {
   :root,
   :root[data-theme='dark'] {
@@ -278,17 +283,36 @@ svg {
     --shadow: none;
   }
   html {
-    font-size: 11pt;
+    font-size: 10.5pt;
+  }
+  body {
+    background: #fff;
   }
   .no-print,
   .skip-link {
     display: none !important;
   }
-  .section {
-    padding-block: var(--space-5);
-    break-inside: avoid-page;
+  .cv-sheet {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 10pt;
   }
-  a {
+  .cv-section {
+    margin-top: 4mm;
+  }
+  .cv-section h2 {
+    border-bottom-color: #999;
+    break-after: avoid;
+  }
+  .cv-entry,
+  .cv-skill-row {
+    break-inside: avoid;
+  }
+  .cv-sheet a {
     color: inherit;
     text-decoration: none;
   }

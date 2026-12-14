@@ -1,129 +1,107 @@
 @let tx = t();
 <app-shell [t]="tx" [altPath]="altPath()">
-  <section class="hero container">
-    <p class="eyebrow">{{ tx.person.role }}</p>
-    <h1>{{ tx.person.name }}</h1>
-    <p class="tagline">{{ tx.person.tagline }}</p>
-    <div class="cta no-print">
-      <a class="btn btn-primary" [routerLink]="home()" fragment="projects">{{ tx.ui.viewProjects }}</a>
-      @if (github(); as gh) {
-        <a class="btn" [href]="gh.href" rel="me noopener">GitHub ↗</a>
-      }
-      <button class="btn" type="button" (click)="print()">{{ tx.ui.printCv }}</button>
-    </div>
-    <ul class="chips focus" [attr.aria-label]="tx.nav.about">
-      @for (f of tx.person.focus; track f) {
-        <li class="chip">{{ f }}</li>
-      }
-    </ul>
-  </section>
+  <div class="cv-toolbar no-print container">
+    <button class="btn" type="button" (click)="print()">{{ tx.ui.downloadPdf }}</button>
+    @if (github(); as gh) {
+      <a class="btn" [href]="gh.href" rel="me noopener">{{ tx.ui.github }} ↗</a>
+    }
+  </div>
 
-  <section id="about" class="section">
-    <div class="container two-col">
-      <div class="section-head">
-        <span class="section-index">01</span>
-        <h2 class="section-title">{{ tx.nav.about }}</h2>
-      </div>
-      <div class="prose">
-        @for (p of tx.person.intro; track $index) {
-          <p>{{ p }}</p>
-        }
-      </div>
-    </div>
-    <div class="container stats-wrap">
-      <app-stat-grid [stats]="tx.stats" />
-    </div>
-  </section>
-
-  <section id="projects" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index">02</span>
-        <h2 class="section-title">{{ tx.nav.projects }}</h2>
-      </div>
-      <ul class="cards">
-        @for (p of tx.projects; track p.slug) {
-          <li class="card">
-            <p class="eyebrow">{{ p.subtitle }}</p>
-            <h3>
-              <a class="card-link" [routerLink]="projectPath(tx.lang, p.slug)">{{ p.title }}</a>
-            </h3>
-            <p class="muted">{{ p.summary }}</p>
-            <ul class="chips">
-              @for (tag of p.tags; track tag) {
-                <li class="chip">{{ tag }}</li>
-              }
-            </ul>
-            <span class="more no-print" aria-hidden="true">{{ tx.ui.readCaseStudy }} →</span>
-          </li>
+  <article class="cv-sheet" aria-labelledby="cv-name">
+    <header class="cv-head">
+      <h1 id="cv-name">{{ tx.person.name }}</h1>
+      <p class="cv-role">{{ tx.person.role }}</p>
+      <ul class="cv-contact">
+        <li>{{ tx.person.location }}</li>
+        @for (l of tx.contact.links; track l.href) {
+          <li><a [href]="l.href" rel="me noopener">{{ l.href.replace('https://', '') }}</a></li>
         }
       </ul>
-    </div>
-  </section>
+    </header>
 
-  <section id="skills" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index">03</span>
-        <h2 class="section-title">{{ tx.nav.skills }}</h2>
-      </div>
-      <dl class="skills">
+    <section class="cv-section" aria-labelledby="h-summary">
+      <h2 id="h-summary">{{ tx.nav.summary }}</h2>
+      @for (p of tx.person.summary; track $index) {
+        <p>{{ p }}</p>
+      }
+    </section>
+
+    <section class="cv-section" aria-labelledby="h-experience">
+      <h2 id="h-experience">{{ tx.nav.experience }}</h2>
+      @for (e of tx.experience; track e.title + e.org) {
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>{{ e.title }}</h3>
+            <p class="cv-date">{{ e.period }}</p>
+          </div>
+          <p class="cv-org">{{ e.org }}</p>
+          <ul class="cv-bullets">
+            @for (pt of e.points; track $index) {
+              <li>{{ pt }}</li>
+            }
+          </ul>
+        </div>
+      }
+    </section>
+
+    <section class="cv-section" aria-labelledby="h-projects">
+      <h2 id="h-projects">{{ tx.nav.projects }}</h2>
+      @for (p of tx.projects; track p.slug) {
+        <div class="cv-entry">
+          <div class="cv-entry-head">
+            <h3>
+              <a [routerLink]="projectPath(tx.lang, p.slug)">{{ p.title }}</a>
+            </h3>
+            <p class="cv-date">{{ p.year }}</p>
+          </div>
+          <p class="cv-org">{{ p.subtitle }}</p>
+          <ul class="cv-bullets">
+            @for (b of p.cvBullets; track $index) {
+              <li>{{ b }}</li>
+            }
+          </ul>
+          <p class="cv-stack">{{ p.tags.join(' · ') }}</p>
+        </div>
+      }
+    </section>
+
+    <section class="cv-section" aria-labelledby="h-skills">
+      <h2 id="h-skills">{{ tx.nav.skills }}</h2>
+      <dl class="cv-skills">
         @for (g of tx.skills; track g.group) {
-          <div class="skill-row">
+          <div class="cv-skill-row">
             <dt>{{ g.group }}</dt>
-            <dd>
-              <ul class="chips">
-                @for (i of g.items; track i) {
-                  <li class="chip">{{ i }}</li>
-                }
-              </ul>
-            </dd>
+            <dd>{{ g.items.join(' · ') }}</dd>
           </div>
         }
       </dl>
-    </div>
-  </section>
+    </section>
 
-  <section id="experience" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index">04</span>
-        <h2 class="section-title">{{ tx.nav.experience }}</h2>
-      </div>
-      <ol class="timeline">
-        @for (e of tx.experience; track e.title + e.org) {
-          <li>
-            <p class="period">{{ e.period }}</p>
-            <div>
+    @if (tx.education.length) {
+      <section class="cv-section" aria-labelledby="h-education">
+        <h2 id="h-education">{{ tx.nav.education }}</h2>
+        @for (e of tx.education; track e.title) {
+          <div class="cv-entry">
+            <div class="cv-entry-head">
               <h3>{{ e.title }}</h3>
-              <p class="muted org">{{ e.org }}</p>
-              <ul class="points">
-                @for (pt of e.points; track $index) {
-                  <li>{{ pt }}</li>
-                }
-              </ul>
+              <p class="cv-date">{{ e.period }}</p>
             </div>
-          </li>
+            <p class="cv-org">{{ e.org }}</p>
+          </div>
         }
-      </ol>
-    </div>
-  </section>
+      </section>
+    }
 
-  <section id="contact" class="section">
-    <div class="container">
-      <div class="section-head">
-        <span class="section-index">05</span>
-        <h2 class="section-title">{{ tx.contact.heading }}</h2>
-      </div>
-      <p class="lead">{{ tx.contact.text }}</p>
-      <ul class="links">
-        @for (l of tx.contact.links; track l.href) {
-          <li>
-            <a class="btn" [href]="l.href" rel="me noopener">{{ l.label }} ↗</a>
-            <span class="print-only">{{ l.href }}</span>
-          </li>
+    <section class="cv-section" aria-labelledby="h-languages">
+      <h2 id="h-languages">{{ tx.nav.languages }}</h2>
+      <dl class="cv-skills">
+        @for (l of tx.languages; track l.name) {
+          <div class="cv-skill-row">
+            <dt>{{ l.name }}</dt>
+            <dd>{{ l.level }}</dd>
+          </div>
         }
-      </ul>
-    </div>
-  </section>
+      </dl>
+    </section>
+  </article>
 </app-shell>
