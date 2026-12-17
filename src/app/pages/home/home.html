@@ -14,7 +14,7 @@
       <ul class="cv-contact">
         <li>{{ tx.person.location }}</li>
         @for (l of tx.contact.links; track l.href) {
-          <li><a [href]="l.href" rel="me noopener">{{ l.href.replace('https://', '') }}</a></li>
+          <li><a [href]="l.href" rel="me noopener">{{ displayUrl(l.href) }}</a></li>
         }
       </ul>
     </header>
@@ -34,7 +34,7 @@
             <h3>{{ e.title }}</h3>
             <p class="cv-date">{{ e.period }}</p>
           </div>
-          <p class="cv-org">{{ e.org }}</p>
+          <p class="cv-org">{{ e.org }} · <span class="cv-kind">{{ tx.kinds[e.kind] }}</span></p>
           <ul class="cv-bullets">
             @for (pt of e.points; track $index) {
               <li>{{ pt }}</li>
@@ -46,22 +46,25 @@
 
     <section class="cv-section" aria-labelledby="h-projects">
       <h2 id="h-projects">{{ tx.nav.projects }}</h2>
-      @for (p of tx.projects; track p.slug) {
-        <div class="cv-entry">
-          <div class="cv-entry-head">
-            <h3>
-              <a [routerLink]="projectPath(tx.lang, p.slug)">{{ p.title }}</a>
-            </h3>
-            <p class="cv-date">{{ p.year }}</p>
+      @for (g of projectGroups(); track g.kind) {
+        <p class="cv-sub">{{ g.label }}</p>
+        @for (p of g.projects; track p.slug) {
+          <div class="cv-entry">
+            <div class="cv-entry-head">
+              <h3>
+                <a [routerLink]="projectPath(tx.lang, p.slug)">{{ p.title }}</a>
+              </h3>
+              <p class="cv-date">{{ p.year }}</p>
+            </div>
+            <p class="cv-org">{{ p.subtitle }}</p>
+            <ul class="cv-bullets">
+              @for (b of p.cvBullets; track $index) {
+                <li>{{ b }}</li>
+              }
+            </ul>
+            <p class="cv-stack">{{ p.tags.join(' · ') }}</p>
           </div>
-          <p class="cv-org">{{ p.subtitle }}</p>
-          <ul class="cv-bullets">
-            @for (b of p.cvBullets; track $index) {
-              <li>{{ b }}</li>
-            }
-          </ul>
-          <p class="cv-stack">{{ p.tags.join(' · ') }}</p>
-        </div>
+        }
       }
     </section>
 

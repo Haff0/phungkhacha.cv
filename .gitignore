@@ -12,3 +12,6 @@ out-tsc/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Personal CV export (contains date of birth, phone, third-party referee)
+PHUNG-KHAC-HA-TopCV.vn-141226.145341.pdf

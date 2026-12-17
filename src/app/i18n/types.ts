@@ -5,8 +5,12 @@ export interface Stat {
   label: string;
 }
 
+/** Where the work was done: company job, freelance, or a personal project. */
+export type Kind = 'company' | 'freelance' | 'personal';
+
 export interface Project {
   slug: string;
+  kind: Kind;
   title: string;
   subtitle: string;
   /** Year shown on the CV entry. */
@@ -79,7 +83,8 @@ export interface Dict {
   };
   projects: Project[];
   skills: { group: string; items: string[] }[];
-  experience: { period: string; title: string; org: string; points: string[] }[];
+  experience: { period: string; title: string; org: string; kind: Kind; points: string[] }[];
+  kinds: Record<Kind, string>;
   education: { period: string; title: string; org: string }[];
   languages: { name: string; level: string }[];
   contact: { heading: string; text: string; links: { label: string; href: string }[] };

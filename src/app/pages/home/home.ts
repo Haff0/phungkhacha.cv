@@ -1,6 +1,6 @@
 import { Component, DOCUMENT, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import type { Lang } from '../../i18n/types';
+import type { Kind, Lang } from '../../i18n/types';
 import { absoluteUrl, dicts, homePath, otherLang, projectPath } from '../../i18n';
 import { SeoService } from '../../core/seo.service';
 import { Shell } from '../../layout/shell';
@@ -23,6 +23,13 @@ export class HomePage {
   protected readonly altPath = computed(() => homePath(otherLang(this.lang())));
   protected readonly github = computed(() => this.t().contact.links.find((l) => l.label === 'GitHub'));
   protected readonly projectPath = projectPath;
+  protected readonly projectGroups = computed(() => {
+    const t = this.t();
+    const kinds: Kind[] = ['company', 'freelance', 'personal'];
+    return kinds
+      .map((kind) => ({ kind, label: t.kinds[kind], projects: t.projects.filter((p) => p.kind === kind) }))
+      .filter((g) => g.projects.length > 0);
+  });
 
   constructor() {
     effect(() => {
@@ -48,5 +55,10 @@ export class HomePage {
 
   protected print(): void {
     this.doc.defaultView?.print();
+  }
+
+  /** Text shown for a contact link: drops "https://", "www." and "mailto:" and any trailing slash. */
+  protected displayUrl(href: string): string {
+    return href.replace(/^(https:\/\/(www\.)?|mailto:)/, '').replace(/\/$/, '');
   }
 }

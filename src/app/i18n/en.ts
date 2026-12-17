@@ -30,7 +30,7 @@ export const en: Dict = {
     nextProject: 'Next project',
     role: 'Role',
     context: 'Context',
-    problem: 'The problem',
+    problem: 'The goal',
     approach: 'What I built',
     flow: 'How it flows',
     highlights: 'Also inside',
@@ -60,6 +60,7 @@ export const en: Dict = {
   projects: [
     {
       slug: 'ai-orchestration',
+      kind: 'personal',
       title: 'AI-Tool-Management',
       subtitle: 'A platform for orchestrating AI coding CLIs',
       year: '2026',
@@ -125,12 +126,13 @@ export const en: Dict = {
     },
     {
       slug: 'ai-workspace-kit',
+      kind: 'personal',
       title: 'AI Workspace Kit',
       subtitle: 'One engineering playbook for every AI coding tool',
       year: '2026',
       summary:
         'A portable kit of rules, hooks, skills and agents that lets Claude, Codex, Copilot, Cursor, Gemini and OpenCode work on the same repositories under the same conventions and safety guards.',
-      role: 'Author',
+      role: 'Creator',
       tags: ['PowerShell', '.NET', 'Python', 'Multi-agent'],
       cvBullets: [
         'One set of rules, hooks, skills and agents for Claude, Codex, Copilot, Cursor, Gemini and OpenCode.',
@@ -172,22 +174,27 @@ export const en: Dict = {
     },
     {
       slug: 'enterprise-backend',
-      year: 'TODO', // TODO(owner): years on the project entry
+      kind: 'company',
+      year: 'Aug 2022 – Present',
       title: 'Membership, ticketing & retail backends',
       subtitle: 'Production .NET services for UK heritage and rail operators',
       summary:
         'Features, bug fixes, investigations and release support across four .NET services that handle memberships, payments, bookings and on-board retail stock.',
-      role: 'Backend engineer',
+      role: 'Backend engineer · task owner, code reviewer and prelive support',
       tags: ['.NET', 'Stripe', 'Hangfire', 'EF Core', 'CI/CD'],
       cvBullets: [
-        'Recurring Stripe payments and auto-renewal, with retries and webhooks; fixed renewal paths that could charge a card and then fail to save it.',
-        'Membership plan changes with a nightly job that applies due changes before payments run.',
-        'Shared main-database split across services and a .NET 10 upgrade; 40+ tickets delivered or investigated.',
+        'Recurring Stripe payments and auto-renewal, with retries and webhooks; fixed renewal paths that could charge a card and then fail to save it. Integrated GlobalPay, Opayo, Shopify and Barclaycard (ePDQ) payment gateways through their APIs and callbacks.',
+        'Led the large membership and ticketing plan and its stock work; took on many prelive cherry-picks for stock after colleagues left.',
+        'Checked live data and traced bugs across the whole membership–ticketing flow; reviewed teammates\' code and supported prelive fixes to keep go-lives low-risk.',
       ],
       context:
         'Multi-client platforms: a membership API with recurring Stripe payments and Gift Aid, a ticketing and booking system, a stock and retail back office for train operators, and a partner API.',
       problem: 'Ship changes safely into live systems that take real money, for several clients on different release branches.',
       approach: [
+        'Ownership: delivered tasks end to end and led the large membership and ticketing plan, plus the related stock work.',
+        'Code review: reviewed teammates\' code and logic across the services, and proposed directions for their tasks.',
+        'Release quality: prepared prelive cherry-picks, took on many stock releases after colleagues left, and supported prelive bug fixes.',
+        'Production checks: examined live data and traced bugs using a working understanding of the whole membership and ticketing system.',
         'Membership plan changes: a new data model for upgrades and downgrades, downgrades deferred to renewal, and a nightly job that applies due changes before payments run.',
         'Payment correctness: fixed renewal endpoints that could charge a card and then fail before saving the payment; moved upgrade pricing to the server.',
         'Data safety: traced lost member records to a cleanup job, narrowed its filter and added regression tests around it.',
@@ -220,16 +227,17 @@ export const en: Dict = {
       group: 'AI engineering',
       items: ['Multi-agent orchestration', 'Model routing', 'Evals & LLM judge', 'Guardrails', 'Prompt versioning', 'Token & cost control'],
     },
-    { group: 'Also', items: ['Angular', 'PowerShell', 'Python', 'Git worktrees', 'Postman'] },
+    { group: 'Also', items: ['Angular', 'React', 'Java', 'Spring', 'PowerShell', 'Python', 'Git worktrees', 'Postman'] },
   ],
   experience: [
     {
-      period: 'TODO – present', // TODO(owner): start month/year
+      period: 'Aug 2022 – Present',
       title: 'Backend Engineer',
       org: 'Software company · platforms for UK heritage and rail operators',
+      kind: 'company',
       points: [
         'Build and maintain .NET REST APIs for membership, ticketing and stock across four backend services used by several clients.',
-        'Delivered Stripe recurring payments and auto-renewal, including retries, webhooks and fixes that stop charges when a save fails.',
+        'Delivered Stripe recurring payments and auto-renewal, including retries, webhooks and fixes that stop charges when a save fails; integrated payment gateways including GlobalPay, Opayo, Shopify and Barclaycard (ePDQ) through their APIs and callbacks.',
         'Designed membership plan changes, with a nightly job that applies due changes before payments run.',
         'Led the shared main-database split across services and upgraded one service to .NET 10.',
         'Ran release support: per-client cherry-picks and hotfixes, pre-live investigations and deploy pipeline improvements.',
@@ -238,14 +246,52 @@ export const en: Dict = {
     {
       period: '2026',
       title: 'Creator',
-      org: 'AI-Tool-Management & AI Workspace Kit · personal projects',
+      org: 'AI-Tool-Management & AI Workspace Kit',
+      kind: 'personal',
       points: [
         'Designed and built a .NET platform that runs AI coding CLIs as a governed team service, with 2,200+ automated tests.',
         'Wrote a portable kit that keeps six AI coding tools on one set of rules, hooks and skills.',
       ],
     },
+    {
+      period: 'Nov 2021 – Jun 2022',
+      title: 'Freelance Developer',
+      org: '3D building model tooling',
+      kind: 'freelance',
+      points: [
+        'Analysed 3D building files (.ifc, .dwf, .xml) and split multi-storey house models into single-storey files.',
+        'Used algorithms to edit the components inside those models.',
+      ],
+    },
+    {
+      period: 'Nov 2021 – Apr 2022',
+      title: 'Full-time Developer',
+      org: 'Uni Incubator, FPT',
+      kind: 'company',
+      points: [
+        'Worked on PhuQuocPhoTo, a platform linking travellers with photographers in Phu Quoc, and Bean Oi, a food-ordering app for the FPT campus.',
+        'Built .NET Core services with AutoMapper, dependency injection and migrations; edited interfaces in React.',
+      ],
+    },
+    {
+      period: 'May 2021 – Aug 2021',
+      title: 'Intern Developer',
+      org: 'FPT Software',
+      kind: 'company',
+      points: [
+        'Led a trainee group and learned the Spring framework.',
+        'Practised managing several groups and solving problems as a team.',
+      ],
+    },
   ],
-  education: [], // TODO(owner): add entries; the section is hidden while this is empty
+  education: [
+    {
+      period: '2018 – 2022',
+      title: 'B.Eng. Software Engineering', // TODO(owner): confirm degree wording
+      org: 'FPT University · graduation project: Student Loan Management Application',
+    },
+  ],
+  kinds: { company: 'Company', freelance: 'Freelance', personal: 'Personal' },
   languages: [
     { name: 'Vietnamese', level: 'Native' },
     { name: 'English', level: 'TODO' }, // TODO(owner): e.g. "Professional working proficiency" or an IELTS/TOEIC score
@@ -253,6 +299,10 @@ export const en: Dict = {
   contact: {
     heading: 'Contact',
     text: 'Open to backend and AI engineering roles and collaborations.',
-    links: [{ label: 'GitHub', href: 'https://github.com/Haff0' }],
+    links: [
+      { label: 'GitHub', href: 'https://github.com/Haff0' },
+      { label: 'Email', href: 'mailto:phungkhacha1112@gmail.com' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ha-phung-khac-2b1853423/' },
+    ],
   },
 };
