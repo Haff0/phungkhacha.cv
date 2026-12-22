@@ -44,7 +44,7 @@
       }
     </section>
 
-    <section class="cv-section" aria-labelledby="h-projects">
+    <section id="projects" class="cv-section" aria-labelledby="h-projects">
       <h2 id="h-projects">{{ tx.nav.projects }}</h2>
       @for (g of projectGroups(); track g.kind) {
         <p class="cv-sub">{{ g.label }}</p>
