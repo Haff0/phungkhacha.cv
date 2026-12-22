@@ -194,3 +194,37 @@
   color: var(--ink-accent);
   font-weight: 600;
 }
+
+/* Print and PDF. Kept here, after the screen rules: component styles outrank styles.css. */
+@media print {
+  .cv-sheet {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 10pt;
+    line-height: 1.4;
+  }
+  .cv-section {
+    margin-top: 3mm;
+  }
+  .cv-section h2 {
+    /* Room for Vietnamese accents, or a page break cuts them off. */
+    padding-top: 1mm;
+    border-bottom-color: #999;
+    break-after: avoid;
+  }
+  .cv-sub {
+    break-after: avoid;
+  }
+  .cv-entry,
+  .cv-skill-row {
+    break-inside: avoid;
+  }
+  .cv-sheet a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

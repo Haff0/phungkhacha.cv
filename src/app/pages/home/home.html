@@ -1,7 +1,7 @@
 @let tx = t();
 <app-shell [t]="tx" [altPath]="altPath()">
   <div class="cv-toolbar no-print container">
-    <button class="btn" type="button" (click)="print()">{{ tx.ui.downloadPdf }}</button>
+    <a class="btn" [href]="pdf()" download>{{ tx.ui.downloadPdf }}</a>
     @if (github(); as gh) {
       <a class="btn" [href]="gh.href" rel="me noopener">{{ tx.ui.github }} ↗</a>
     }

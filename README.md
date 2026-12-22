@@ -7,9 +7,11 @@ Personal CV / portfolio site, built with [Angular](https://angular.dev) 21 and p
 ```powershell
 npm install
 npm start          # dev server: http://localhost:4200
-npm run build      # prerender to dist/phungkhacha-cv/browser (+ 404.html, sitemap.xml)
+npm run build      # prerender to dist/phungkhacha-cv/browser (+ 404.html, sitemap.xml, CV PDFs)
 npm run preview    # serve the build like GitHub Pages: http://localhost:4321
 ```
+
+The build needs Chrome or Edge installed to write the PDFs (or set `CHROME_PATH`). The download button works on the built site (`npm run preview`), not in `npm start`.
 
 ## Structure
 
@@ -19,6 +21,7 @@ npm run preview    # serve the build like GitHub Pages: http://localhost:4321
 - `src/app/core/seo.service.ts`: title, meta, canonical / hreflang, JSON-LD
 - `src/app/app.routes.server.ts`: which routes are prerendered
 - `scripts/postbuild.mjs`: writes `404.html` and `sitemap.xml`
+- `scripts/cv-pdf.mjs`: prints the built CV pages to `phung-khac-ha-cv-en.pdf` and `-vi.pdf`
 
 Do not add client names, ticket keys or PR numbers: this repo is public.
 
