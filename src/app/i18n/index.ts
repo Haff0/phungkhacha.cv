@@ -11,6 +11,11 @@ export function homePath(lang: Lang): string {
   return lang === 'en' ? '/' : '/vi';
 }
 
+/** CV PDF of a language, written after the build by scripts/cv-pdf.mjs. */
+export function cvPdfPath(lang: Lang): string {
+  return `/phung-khac-ha-cv-${lang}.pdf`;
+}
+
 export function projectPath(lang: Lang, slug: string): string {
   return `${lang === 'en' ? '' : '/vi'}/projects/${slug}`;
 }

@@ -44,7 +44,7 @@ export const en: Dict = {
     notFoundText: 'The page you are looking for does not exist or has moved.',
     goHome: 'Back to home',
     builtWith: 'Built with Angular · hosted on GitHub Pages',
-    downloadPdf: 'Print / save PDF',
+    downloadPdf: 'Download PDF',
     github: 'GitHub',
     present: 'Present',
   },

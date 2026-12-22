@@ -1,7 +1,7 @@
-import { Component, DOCUMENT, computed, effect, inject, input } from '@angular/core';
+import { Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Kind, Lang } from '../../i18n/types';
-import { absoluteUrl, dicts, homePath, otherLang, projectPath } from '../../i18n';
+import { absoluteUrl, cvPdfPath, dicts, homePath, otherLang, projectPath } from '../../i18n';
 import { SeoService } from '../../core/seo.service';
 import { Shell } from '../../layout/shell';
 
@@ -15,12 +15,12 @@ export class HomePage {
   /** From route data. */
   readonly lang = input.required<Lang>();
 
-  private readonly doc = inject(DOCUMENT);
   private readonly seo = inject(SeoService);
 
   protected readonly t = computed(() => dicts[this.lang()]);
   protected readonly home = computed(() => homePath(this.lang()));
   protected readonly altPath = computed(() => homePath(otherLang(this.lang())));
+  protected readonly pdf = computed(() => cvPdfPath(this.lang()));
   protected readonly github = computed(() => this.t().contact.links.find((l) => l.label === 'GitHub'));
   protected readonly projectPath = projectPath;
   protected readonly projectGroups = computed(() => {
@@ -51,10 +51,6 @@ export class HomePage {
         },
       });
     });
-  }
-
-  protected print(): void {
-    this.doc.defaultView?.print();
   }
 
   /** Text shown for a contact link: drops "https://", "www." and "mailto:" and any trailing slash. */

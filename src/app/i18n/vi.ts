@@ -44,7 +44,7 @@ export const vi: Dict = {
     notFoundText: 'Trang bạn tìm không tồn tại hoặc đã được chuyển.',
     goHome: 'Về trang chủ',
     builtWith: 'Xây dựng bằng Angular · chạy trên GitHub Pages',
-    downloadPdf: 'In / lưu PDF',
+    downloadPdf: 'Tải PDF',
     github: 'GitHub',
     present: 'Hiện tại',
   },
