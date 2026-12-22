@@ -98,8 +98,14 @@ import { homePath, otherLang } from '../i18n';
       color: var(--text);
     }
     @media (max-width: 420px) {
+      /* Hidden visually only: it is the link's accessible name. */
       .brand-name {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
       }
     }
   `,

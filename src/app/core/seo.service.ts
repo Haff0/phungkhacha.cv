@@ -1,7 +1,7 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import type { Dict } from '../i18n/types';
-import { absoluteUrl, otherLang } from '../i18n';
+import { SITE_URL, absoluteUrl, otherLang } from '../i18n';
 
 export interface SeoOptions {
   t: Dict;
@@ -12,6 +12,8 @@ export interface SeoOptions {
   title?: string;
   description?: string;
   jsonLd?: Record<string, unknown>;
+  /** Keep the page out of search results (404): no canonical or hreflang either. */
+  noindex?: boolean;
 }
 
 /** Sets title, meta, canonical/hreflang links, <html lang> and JSON-LD. Works during prerender. */
@@ -21,7 +23,7 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
 
-  update({ t, path, altPath, title, description, jsonLd }: SeoOptions): void {
+  update({ t, path, altPath, title, description, jsonLd, noindex }: SeoOptions): void {
     const pageTitle = title ? `${title} · ${t.person.name}` : t.meta.title;
     const desc = description ?? t.meta.description;
     const url = absoluteUrl(path);
@@ -34,12 +36,25 @@ export class SeoService {
     this.meta.updateTag({ property: 'og:description', content: desc });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:locale', content: t.lang === 'en' ? 'en_GB' : 'vi_VN' });
-    this.meta.updateTag({ name: 'twitter:card', content: 'summary' });
+    this.meta.updateTag({ property: 'og:site_name', content: t.person.name });
+    this.meta.updateTag({ property: 'og:image', content: `${SITE_URL}/og-${t.lang}.png` });
+    this.meta.updateTag({ property: 'og:image:type', content: 'image/png' });
+    this.meta.updateTag({ property: 'og:image:width', content: '1200' });
+    this.meta.updateTag({ property: 'og:image:height', content: '630' });
+    this.meta.updateTag({ property: 'og:image:alt', content: `${t.person.name} · ${t.person.role}` });
+    this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
 
+    this.setJsonLd(jsonLd);
+
+    if (noindex) {
+      this.meta.updateTag({ name: 'robots', content: 'noindex' });
+      this.doc.head.querySelectorAll('link[data-seo]').forEach((link) => link.remove());
+      return;
+    }
+    this.meta.removeTag('name="robots"');
     this.setLink('canonical', { rel: 'canonical', href: url });
     this.setLink('alt-self', { rel: 'alternate', hreflang: t.lang, href: url });
     this.setLink('alt-other', { rel: 'alternate', hreflang: otherLang(t.lang), href: absoluteUrl(altPath) });
-    this.setJsonLd(jsonLd);
   }
 
   private setLink(id: string, attrs: Record<string, string>): void {

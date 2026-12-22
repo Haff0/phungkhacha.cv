@@ -23,6 +23,7 @@ import type { Stat } from '../i18n/types';
     .stat {
       display: flex;
       flex-direction: column-reverse;
+      justify-content: flex-end;
       gap: var(--space-2);
       padding: var(--space-5);
       background: var(--surface);

@@ -1,6 +1,7 @@
-import { Component, inject } from '@angular/core';
+import { Component, DOCUMENT, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { en } from '../i18n/en';
+import type { Lang } from '../i18n/types';
+import { dicts, homePath, otherLang } from '../i18n';
 import { SeoService } from '../core/seo.service';
 import { Shell } from '../layout/shell';
 
@@ -8,12 +9,12 @@ import { Shell } from '../layout/shell';
   selector: 'app-not-found-page',
   imports: [RouterLink, Shell],
   template: `
-    <app-shell [t]="t" altPath="/vi">
+    <app-shell [t]="t()" [altPath]="altPath()">
       <section class="container nf">
         <p class="code">404</p>
-        <h1>{{ t.ui.notFoundTitle }}</h1>
-        <p class="muted">{{ t.ui.notFoundText }}</p>
-        <a class="btn btn-primary" routerLink="/">{{ t.ui.goHome }}</a>
+        <h1>{{ t().ui.notFoundTitle }}</h1>
+        <p class="muted">{{ t().ui.notFoundText }}</p>
+        <a class="btn btn-primary" [routerLink]="home()">{{ t().ui.goHome }}</a>
       </section>
     </app-shell>
   `,
@@ -34,9 +35,23 @@ import { Shell } from '../layout/shell';
   `,
 })
 export class NotFoundPage {
-  protected readonly t = en;
+  private readonly doc = inject(DOCUMENT);
+  private readonly seo = inject(SeoService);
+  private readonly lang = signal<Lang>('en');
+
+  protected readonly t = computed(() => dicts[this.lang()]);
+  protected readonly home = computed(() => homePath(this.lang()));
+  protected readonly altPath = computed(() => homePath(otherLang(this.lang())));
 
   constructor() {
-    inject(SeoService).update({ t: en, path: '/404', altPath: '/vi', title: en.ui.notFoundTitle });
+    // One prerendered 404.html (English) serves every unknown URL, so the language
+    // is only known in the browser.
+    afterNextRender(() => {
+      if (/^\/vi(\/|$)/.test(this.doc.location.pathname)) this.lang.set('vi');
+    });
+    effect(() => {
+      const t = this.t();
+      this.seo.update({ t, path: '/404', altPath: this.altPath(), title: t.ui.notFoundTitle, noindex: true });
+    });
   }
 }
